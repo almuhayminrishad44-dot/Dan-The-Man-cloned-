@@ -197,90 +197,51 @@ export const GameEngine: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* Mobile Controls Overlay (Landscape Optimized) */}
-      <div className="absolute inset-0 pointer-events-none flex flex-col justify-end p-12">
+      {/* Mobile Controls Overlay */}
+      <div className="absolute inset-0 pointer-events-none flex flex-col justify-end p-8">
         <div className="flex justify-between items-end w-full">
-          {/* Left: Large Joystick */}
-          <div className="w-64 h-64 rounded-full bg-white/5 backdrop-blur-md border-4 border-white/10 pointer-events-auto flex items-center justify-center relative shadow-2xl">
-             <div className="w-32 h-32 rounded-full bg-gradient-to-br from-orange-500 to-orange-600 shadow-xl border-4 border-white/20 flex items-center justify-center">
-                <div className="w-12 h-12 rounded-full bg-white/20" />
-             </div>
-             {/* Directional Indicators */}
-             <div className="absolute top-4 left-1/2 -translate-x-1/2 text-white/20 font-black">▲</div>
-             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-white/20 font-black">▼</div>
-             <div className="absolute left-4 top-1/2 -translate-y-1/2 text-white/20 font-black">◀</div>
-             <div className="absolute right-4 top-1/2 -translate-y-1/2 text-white/20 font-black">▶</div>
+          <div className="w-48 h-48 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 pointer-events-auto flex items-center justify-center">
+             <div className="w-20 h-20 rounded-full bg-orange-500/50" />
           </div>
 
-          {/* Right: Action Buttons Group */}
-          <div className="flex flex-col gap-6 items-end pointer-events-auto">
-             {/* Top Row: Special */}
-             <div className="flex gap-4 mr-12">
-                <ActionButton label="ULTIMATE" color="bg-purple-600" size="w-24 h-24" glow />
-                <ActionButton label="DASH" color="bg-blue-500" size="w-20 h-20" onClick={() => player.dash()} />
-             </div>
-             {/* Main Row: Attack & Jump */}
-             <div className="flex gap-6 items-center">
-                <ActionButton label="KICK" color="bg-red-500" size="w-24 h-24" />
-                <ActionButton label="PUNCH" color="bg-orange-500" size="w-32 h-32" onClick={() => player.attack("light")} />
-                <ActionButton label="JUMP" color="bg-green-500" size="w-28 h-28" onClick={() => {
-                   if (player.vel.y === 0) player.vel.y = GAME_CONFIG.JUMP_FORCE;
-                }} />
-             </div>
+          <div className="grid grid-cols-3 gap-4 pointer-events-auto">
+            <ActionButton label="DASH" color="bg-blue-500" onClick={() => player.dash()} />
+            <ActionButton label="JUMP" color="bg-green-500" onClick={() => {
+               if (player.vel.y === 0) player.vel.y = GAME_CONFIG.JUMP_FORCE;
+            }} />
+            <div />
+            <ActionButton label="PUNCH" color="bg-orange-500" onClick={() => player.attack("light")} />
+            <ActionButton label="KICK" color="bg-red-500" />
+            <ActionButton label="SPECIAL" color="bg-purple-600" />
           </div>
         </div>
       </div>
 
       {/* HUD */}
       <div className="absolute top-0 left-0 p-8 w-full flex justify-between pointer-events-none">
-        {/* Player Stats (Top Left) */}
         <div className="flex flex-col gap-2">
            <div className="flex items-center gap-4">
-              <div className="w-20 h-20 rounded-2xl bg-orange-500 border-4 border-white/20 overflow-hidden shadow-xl">
+              <div className="w-16 h-16 rounded-full bg-orange-500 border-4 border-white/20 overflow-hidden">
                  <img src="https://picsum.photos/seed/warrior/100/100" alt="Avatar" referrerPolicy="no-referrer" />
               </div>
               <div className="flex flex-col gap-1">
-                 <div className="flex items-center gap-2">
-                    <span className="bg-orange-500 text-white text-[10px] font-black px-2 py-0.5 rounded">LVL 42</span>
-                    <div className="text-white font-black text-2xl italic tracking-tight">SHADOW_WARRIOR</div>
+                 <div className="text-white font-bold text-xl">SHADOW_WARRIOR</div>
+                 <div className="w-64 h-6 bg-black/40 rounded-full overflow-hidden border border-white/10">
+                    <div className="h-full bg-red-600 transition-all duration-300" style={{ width: `${player.stats.hp}%` }} />
                  </div>
-                 <div className="w-80 h-8 bg-black/40 rounded-lg overflow-hidden border border-white/10 p-1">
-                    <div className="h-full bg-red-600 rounded-sm transition-all duration-300 shadow-[0_0_10px_rgba(220,38,38,0.5)]" style={{ width: `${player.stats.hp}%` }} />
-                 </div>
-                 <div className="w-64 h-4 bg-black/40 rounded-lg overflow-hidden border border-white/10 p-0.5">
-                    <div className="h-full bg-blue-500 rounded-sm transition-all duration-300 shadow-[0_0_10px_rgba(59,130,246,0.5)]" style={{ width: `${player.stats.energy}%` }} />
+                 <div className="w-48 h-4 bg-black/40 rounded-full overflow-hidden border border-white/10">
+                    <div className="h-full bg-blue-500 transition-all duration-300" style={{ width: `${player.stats.energy}%` }} />
                  </div>
               </div>
-           </div>
-        </div>
-
-        {/* Timer (Top Center) */}
-        <div className="absolute top-8 left-1/2 -translate-x-1/2">
-           <div className={`px-8 py-3 rounded-2xl ${COLORS.glass} text-white font-mono text-3xl font-black border border-white/10`}>
-              02:45
            </div>
         </div>
         
-        {/* Enemy Stats (Top Right) */}
-        <div className="flex flex-col items-end gap-2">
-           <div className="flex items-center gap-4 flex-row-reverse">
-              <div className="w-16 h-16 rounded-2xl bg-red-600 border-4 border-white/20 overflow-hidden shadow-xl">
-                 <img src="https://picsum.photos/seed/boss/100/100" alt="Boss" referrerPolicy="no-referrer" />
-              </div>
-              <div className="flex flex-col items-end gap-1">
-                 <div className="text-white font-black text-xl italic tracking-tight">IRON_TITAN</div>
-                 <div className="w-64 h-6 bg-black/40 rounded-lg overflow-hidden border border-white/10 p-1">
-                    <div className="h-full bg-red-600 rounded-sm transition-all duration-300" style={{ width: `${enemies[0]?.stats.hp || 0}%` }} />
-                 </div>
-              </div>
+        <div className="flex gap-6">
+           <div className="flex items-center gap-2 text-yellow-400 font-bold text-2xl">
+              <span>🪙</span> 12,450
            </div>
-           <div className="flex gap-4 mt-2">
-              <div className="flex items-center gap-2 text-yellow-400 font-black text-2xl italic drop-shadow-lg">
-                 <span>🪙</span> 12,450
-              </div>
-              <div className="flex items-center gap-2 text-green-400 font-black text-2xl italic drop-shadow-lg">
-                 <span>💎</span> 120
-              </div>
+           <div className="flex items-center gap-2 text-green-400 font-bold text-2xl">
+              <span>💎</span> 120
            </div>
         </div>
       </div>
