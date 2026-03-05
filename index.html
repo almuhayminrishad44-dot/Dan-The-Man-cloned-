@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shadow Street Legends</title>
+    <style>
+      @media screen and (orientation: portrait) {
+        #portrait-warning { display: flex !important; }
+        #root { display: none; }
+      }
+      #portrait-warning {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: #0f172a;
+        color: white;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        z-index: 9999;
+        padding: 2rem;
+        font-family: sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="portrait-warning">
+      <div style="font-size: 4rem; margin-bottom: 1rem;">🔄</div>
+      <h1 style="font-size: 1.5rem; font-weight: bold;">PLEASE ROTATE YOUR DEVICE</h1>
+      <p style="opacity: 0.6; margin-top: 0.5rem;">Shadow Street Legends is designed for landscape mode.</p>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
